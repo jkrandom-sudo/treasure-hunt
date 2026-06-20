@@ -85,13 +85,17 @@ def play_round(settings, sound, input_func=input, out=sys.stdout, rng=None):
         except EOFError as exc:
             raise QuitGame() from exc
         choice = raw.strip().lower()
+        if not choice:
+            _print(out, i18n.t(lang, "invalid_move"))
+            sound.incorrect()
+            continue
         if choice == "q":
             _print(out, i18n.t(lang, "quit_round"))
             return None
         if choice == "h":
             _print(out, i18n.t(lang, core.hint(board)))
             continue
-        status, pos = core.move_player(board, raw)
+        status, pos = core.move_player(board, choice)
         if status == "invalid":
             _print(out, i18n.t(lang, "invalid_move"))
             sound.incorrect()
